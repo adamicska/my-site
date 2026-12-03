@@ -1,0 +1,6 @@
+{
+  "buildCommand": "node build.mjs",
+  "installCommand": "echo 'no dependencies'",
+  "outputDirectory": "dist",
+  "trailingSlash": true
+}
