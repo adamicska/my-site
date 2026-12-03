@@ -64,7 +64,7 @@ npm create astro@latest -- --template minimal
 
 - [x] Portrait: the ink illustration is intentional (kept by request). Replace only if that changes.
 - [x] Cal.com event wired: `https://cal.com/adamicska/30min` (site config + all CTAs).
-- [x] Fonts self-hosted: Inter (variable), DejaVu Sans Mono, Liberation Serif. Instrument Serif is optional — drop the woff2 files in `public/fonts/` and add @font-face if you want it.
+- [x] Fonts self-hosted: Inter (variable), Instrument Serif, IBM Plex Mono. No external font requests; licenses in `public/fonts/`.
 - [ ] Verify SPF/DKIM/DMARC for `me@adamicska.dev`; test the mailto links.
 - [ ] Add analytics (Plausible or Umami) and events: booking click, checklist, email.
 - [ ] Replace `public/og/default.png` with per-page OG images once the pages settle.

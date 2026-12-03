@@ -104,6 +104,7 @@ export function base({
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/images/favicon.png" type="image/png">
   <link rel="preload" href="/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/InstrumentSerif-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="/styles/global.css">
   ${blocks}
 </head>
