@@ -177,8 +177,8 @@ export function aboutSection({ heading = "The invisible parts are the job." } = 
 <section id="about">
   <div class="wrap about">
     <div class="portrait">
-      <img src="/images/portrait.png" alt="Andrew Adamicska" width="529" height="474">
-      <div class="cap">Andrew Adamicska — Punta del Este, Uruguay</div>
+      <img src="/images/portrait.png" alt="Ink illustration of Andrew Adamicska" width="529" height="474">
+      <div class="cap">Illustration — Andrew Adamicska, Punta del Este</div>
     </div>
     <div>
       <div class="label" style="margin-bottom:14px">About</div>

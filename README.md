@@ -62,9 +62,9 @@ npm create astro@latest -- --template minimal
 
 ## TODO before launch
 
-- [ ] Real headshot in `public/images/portrait.png` (the current file is the ink illustration).
-- [ ] Cal.com event for the diagnostic; set `booking` in `site.config.mjs` and the contact page.
-- [ ] Self-host Inter / Instrument Serif / IBM Plex Mono (current CSS falls back to system fonts).
+- [x] Portrait: the ink illustration is intentional (kept by request). Replace only if that changes.
+- [x] Cal.com event wired: `https://cal.com/adamicska/30min` (site config + all CTAs).
+- [x] Fonts self-hosted: Inter (variable), DejaVu Sans Mono, Liberation Serif. Instrument Serif is optional — drop the woff2 files in `public/fonts/` and add @font-face if you want it.
 - [ ] Verify SPF/DKIM/DMARC for `me@adamicska.dev`; test the mailto links.
 - [ ] Add analytics (Plausible or Umami) and events: booking click, checklist, email.
 - [ ] Replace `public/og/default.png` with per-page OG images once the pages settle.
@@ -72,13 +72,26 @@ npm create astro@latest -- --template minimal
 - [ ] Add redirects for any old URLs; keep `www` → apex.
 - [ ] Run Lighthouse/axe on every page; target 0 KB JS, LCP < 1.2s, AA contrast.
 
+## Booking and calendar
+
+The public event is `https://cal.com/adamicska/30min`. Bookings are mirrored into the Nextcloud
+**Bookings** calendar by `~/.openclaw/workspace/ops/sync_calcom_bookings.py`, which runs as the
+"Cal.com booking sync" automation every 10 minutes. The Nextcloud `Cal.com` calendar is a separate
+feed published to Cal.com for busy-time blocking; do not write bookings there.
+
 ## Deploy
 
 Vercel (or any static host):
 
 - Build command: `node build.mjs`
+- Install command: none (zero dependencies)
 - Output directory: `dist`
 - `vercel.json` is included with those settings and `trailingSlash: true`.
+
+The domain already points at Vercel (`76.76.21.21`). If the Vercel project is connected to this
+GitHub repository, merging into `master` deploys automatically; no npm install runs because
+`installCommand` is overridden. Pushing from this machine currently fails with a 403 from the
+egress proxy, so the branch has to be pushed from another network or the GitHub UI.
 
 The current production site stays on `master` until this branch is merged and the domain is
 re-pointed.

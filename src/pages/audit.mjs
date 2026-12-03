@@ -12,7 +12,7 @@ ${pageHero({
 <section class="tight">
   <div class="wrap">
     <div class="cta-row" style="margin-bottom:56px">
-      <a class="btn" href="/contact/">Book a 20-minute diagnostic <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn" href="${site.booking}">Book a 20-minute diagnostic <span class="arrow" aria-hidden="true">→</span></a>
       <a class="btn ghost" href="/checklist/">Get the free checklist</a>
     </div>
 

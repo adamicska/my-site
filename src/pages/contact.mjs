@@ -51,11 +51,11 @@ ${pageHero({
       <h2 class="serif">Twenty minutes, no pitch.</h2>
       <p style="margin:22px 0 30px">Bring the stack and the problem. If an audit is not worth it, I will say so on the call.</p>
       <div class="cta-row">
-        <a class="btn light" href="mailto:${site.email}?subject=${encodeURIComponent("20-minute diagnostic")}">Request a time <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn light" href="${site.booking}">Request a time <span class="arrow" aria-hidden="true">→</span></a>
       </div>
     </div>
     <div class="contact-meta">
-      <div>Diagnostic calls — email for a time</div>
+      <div><a href="${site.booking}">cal.com/adamicska/30min</a></div>
       <div><a href="mailto:${site.email}">${site.email}</a></div>
       <div>GMT-3 · overlaps US East and Europe</div>
     </div>

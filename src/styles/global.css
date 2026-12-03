@@ -1,3 +1,24 @@
+@font-face{
+  font-family:"Liberation Serif";
+  src:url("/fonts/LiberationSerif-Regular.ttf") format("truetype");
+  font-weight:400;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:"Liberation Serif";
+  src:url("/fonts/LiberationSerif-Italic.ttf") format("truetype");
+  font-weight:400;font-style:italic;font-display:swap;
+}
+@font-face{
+  font-family:"Inter";
+  src:url("/fonts/Inter.woff2") format("woff2");
+  font-weight:100 900;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:"DejaVu Sans Mono";
+  src:url("/fonts/DejaVuSansMono.woff2") format("woff2");
+  font-weight:400;font-style:normal;font-display:swap;
+}
+
 /* adamicska.dev — design system
    Tokens first; components second; pages should not invent new values. */
 
@@ -14,8 +35,8 @@
   --ok:#4E8B68;
   --warn:#C9832F;
   --max:1180px;
-  --sans:"Lato","Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --serif:"Bitstream Charter","Instrument Serif",Georgia,serif;
+  --sans:"Inter","Lato",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --serif:"Liberation Serif","Instrument Serif",Georgia,serif;
   --mono:"DejaVu Sans Mono","IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
 }
 

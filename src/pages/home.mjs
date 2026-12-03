@@ -20,7 +20,7 @@ const hero = `
       <h1 class="serif">Web and mobile products, <em>production-ready.</em></h1>
       <p class="lead">I audit, harden and ship React/Next.js and React Native systems — including the security, data and performance decisions that decide whether they survive real users.</p>
       <div class="cta-row">
-        <a class="btn" href="/contact/">Book a 20-minute diagnostic <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn" href="${site.booking}">Book a 20-minute diagnostic <span class="arrow" aria-hidden="true">→</span></a>
         <a class="btn ghost" href="/work/">See the work</a>
       </div>
       <div class="hero-meta mono">

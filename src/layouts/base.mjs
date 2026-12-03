@@ -103,6 +103,7 @@ export function base({
   <meta property="og:image" content="${new URL(ogImage, site.url).href}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/images/favicon.png" type="image/png">
+  <link rel="preload" href="/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles/global.css">
   ${blocks}
 </head>

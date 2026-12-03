@@ -3,7 +3,7 @@ export const site = {
   url: "https://adamicska.dev",
   email: "me@adamicska.dev",
   // TODO: point at a dedicated Cal.com event before launch.
-  booking: "/contact/",
+  booking: "https://cal.com/adamicska/30min",
   linkedin: "https://www.linkedin.com/in/adamicska-dev/",
   github: "https://github.com/adamicska",
   location: "Punta del Este, Uruguay",
