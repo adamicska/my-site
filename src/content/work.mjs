@@ -1,55 +1,50 @@
 export const work = [
   {
     slug: "yellowball",
-    title: "YellowBall — a social marketplace that had to survive real users",
+    title: "YellowBall — one monorepo, web and native, secured by design",
     short: "YellowBall",
     year: "2024 — now",
     summary:
-      "RLS gaps, race-safe booking, realtime and payments across a Next.js web app and an Expo mobile app. The app looked fine; the database disagreed.",
-    tags: ["Next.js", "React Native", "Supabase", "RLS", "Payments"],
+      "A pnpm monorepo with Next.js web, Expo mobile and a shared package, built around one Postgres schema: RLS from the first migration, server-derived tenancy, and a database constraint that makes double booking impossible.",
+    tags: ["Monorepo", "Next.js", "React Native", "Supabase", "RLS", "Payments"],
     link: "https://www.yellowball.club/",
     body: `
-<h2>The situation</h2>
-<p>YellowBall is a live product: players find clubs and coaches, book courts, join challenges, chat, and pay through dLocal. The web app and the React Native app share one Supabase/Postgres backend, and every row belongs to a club, a player, or both.</p>
-<p>It worked. That was the problem. The app looked correct in every role we tested by hand — until users started reporting things that made no sense: the feed loaded for some players and came back empty for others; player search returned zero results for accounts that existed; a booking occasionally lost a slot to another user at the same moment.</p>
-<p>None of these looked like security bugs. They looked like UI bugs, or flaky queries, or caching.</p>
+<h2>The premise</h2>
+<p>YellowBall is a social platform and marketplace for sports clubs: players, coaches, tournaments, court bookings, chat and payments. It is pre-launch, and the security work was not a cleanup phase at the end — it was part of the architecture from the first migration.</p>
+<p>One repository, two clients, one backend. That constraint shapes the rest: a single schema, a single set of policies, and a shared contract between web and native.</p>
 
-<h2>What was actually happening</h2>
-<h3>RLS denials were being swallowed</h3>
-<p>The rows were protected by Postgres row-level security. When a policy denied a read, Supabase returned an error (<code>42501</code>), the client treated it as “no data”, and the UI rendered an empty state. No error boundary, no toast, no log the user could see.</p>
-<p>So the app was simultaneously leaking nothing in the cases we noticed, and silently failing in the cases we didn’t. The fix was not “add a policy”. It was to trace which query hit which policy, decide whether the policy or the query was wrong, and make the failure visible in development and test.</p>
-
-<h3>Booking was a race, not a transaction</h3>
-<p>Court booking checked availability, then inserted the booking. Two users tapping at the same time both passed the check and both inserted. The database had no constraint that made a double booking impossible.</p>
-<p>The fix moved the decision into the database and the server function: slot acceptance becomes an atomic operation that returns <strong>409</strong> when the slot is taken, the client reverts its optimistic UI, and the same rule covers challenge acceptance.</p>
-<p>That is the difference between “we check” and “it cannot happen”: the invariant lives where the data lives.</p>
-
-<h2>What else was hardened</h2>
+<h2>One repo, two clients</h2>
 <ul>
-  <li><strong>Push delivery</strong> moved to a versioned cron worker that reads its URL and secret from Vault, so rotating credentials does not require a redeploy.</li>
-  <li><strong>Secrets</strong> kept out of the client bundle; service-role keys never shipped to the app.</li>
-  <li><strong>Release path:</strong> Expo/EAS build, Play internal track, version codes verified through the Play Developer API before promotion.</li>
-  <li><strong>Regression coverage</strong> on the paths that had broken: feed, search, booking, challenge acceptance.</li>
+  <li><strong>pnpm workspace</strong> with <code>packages/web</code> (Next.js 16, React 19), <code>packages/mobile</code> (Expo SDK 54), <code>packages/shared</code> (types, validation, hooks, auth) and <code>packages/themes</code>.</li>
+  <li><strong>Shared package</strong> means a change to a type, query or validation rule is compiled against both clients. No duplicated contracts, no web/mobile drift.</li>
+  <li><strong>80 Supabase migrations</strong> version the schema; generated database types keep the clients honest about what the database actually returns.</li>
+  <li><strong>16 shared i18n namespaces</strong>, so English and Spanish do not drift between the two apps.</li>
 </ul>
 
-<h2>The result</h2>
+<h2>Tenancy and authorization</h2>
+<p>Tenant-scoped tables enable row-level security in the migration that creates them. The team workflow treats any schema change as high-risk: grants and RLS policies are reviewed before merge, not after an incident.</p>
 <ul>
-  <li>The feed and player search return correct data for every role, and a denied read is a visible, testable failure instead of an empty screen.</li>
-  <li>Double booking is structurally impossible rather than unlikely.</li>
-  <li>Push credentials rotate without a release.</li>
-  <li>The team has a release checklist and a test path for the exact bugs that used to reach production.</li>
+  <li><strong>Tenant identity is derived server-side</strong> from the resource being acted on; clients never send <code>org_id</code> or <code>club_id</code> and expect it to be trusted.</li>
+  <li><strong>Service-role keys stay server-side.</strong> The client bundle carries only the anon key, scoped by RLS.</li>
+  <li><strong>Auth hardening:</strong> leaked-password protection enabled in Supabase Auth, role checks in API routes, and rate limiting at the Vercel WAF.</li>
+  <li><strong>Security tooling in the loop:</strong> Snyk in the dependency workflow, Sentry on web and mobile, and a changed-file audit that blocks new <code>TODO</code>, <code>@ts-ignore</code>, <code>as any</code> and <code>console.log</code> from landing.</li>
 </ul>
 
-<h2>What this means for your product</h2>
-<p>If your app was built quickly — by an agency, by an AI tool, or by a founder under launch pressure — the symptoms are usually the same:</p>
-<ol>
-  <li><strong>Silent failures.</strong> A denied query looks like an empty state, so nobody notices until a customer does.</li>
-  <li><strong>Client-side authorization.</strong> The button is hidden, but the API route only checks that you are logged in.</li>
-  <li><strong>Invariants that live in code.</strong> “We check before we insert” is not a constraint; it is a hope.</li>
-  <li><strong>No rollback or release discipline.</strong> Every deploy is a small adventure.</li>
-</ol>
-<p>An audit finds these in days, not months. The fix is usually smaller than the fear: a handful of policies, a server-side check, a constraint, and a test that proves it stays fixed.</p>
-<p class="note">Stack: Next.js, TypeScript, React Native (Expo), Supabase/Postgres, RLS, dLocal Go, Vercel, EAS, Play Console. Role: founder and full-stack engineer, 2024–present.</p>
+<h2>Booking integrity, enforced by Postgres</h2>
+<p>The important invariant is not “check availability before insert”. It is a Postgres exclusion constraint that makes overlapping confirmed bookings for the same court and window impossible. The API maps the constraint violation (<code>23P01</code>) to <code>SLOT_TAKEN</code> — HTTP <strong>409</strong> — and refunds the loser rather than leaving a paid booking without a slot.</p>
+<p>BDD scenarios cover the paths that matter: accepting a club court challenge books the court, cancelling releases it, and a non-participant cannot cancel. The invariant lives in the database, so a buggy client cannot bypass it.</p>
+
+<h2>Payments and release discipline</h2>
+<ul>
+  <li><strong>dLocal Go</strong> for payments, refunds, webhooks and split payments, with confirmations handled server-side.</li>
+  <li><strong>CI and hooks:</strong> type-check, lint, tests, BDD runner, Husky hooks, and the changed-file audit on every PR.</li>
+  <li><strong>Staging before production</strong>, with a documented rollback and incident plan; mobile shipped through EAS builds and Play internal testing.</li>
+  <li><strong>Observability:</strong> Sentry on both clients, structured server logs, and the Vercel WAF in front of the API.</li>
+</ul>
+
+<h2>What it proves</h2>
+<p>Security is cheaper when it is a property of the architecture: one schema, one set of constraints, one place where tenancy is enforced. This is the standard I audit against — and the reason the audit starts with the data model, not the UI.</p>
+<p class="note">Stack: pnpm monorepo, Next.js 16, React 19, Expo SDK 54, Supabase/Postgres, RLS, dLocal Go, Vercel, EAS, Play Console. Role: founder and full-stack engineer, 2024–present. Status: pre-launch.</p>
 `,
   },
   {

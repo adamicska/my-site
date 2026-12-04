@@ -140,10 +140,10 @@ ${pageHero({
   <div class="wrap">
     <div class="section-head">
       <div>
-        <div class="label" style="margin-bottom:14px">Proof</div>
-        <h2 class="serif">The failure, found in a live app.</h2>
+        <div class="label" style="margin-bottom:14px">Reference build</div>
+        <h2 class="serif">The standard I audit against.</h2>
       </div>
-      <p><a href="/work/yellowball/">Read the YellowBall case study →</a></p>
+      <p>YellowBall is my own product: one monorepo, RLS from the first migration, and a database constraint that makes double booking impossible. <a href="/work/yellowball/">Read the build case study →</a></p>
     </div>
     <div class="quotes">
       <blockquote>
