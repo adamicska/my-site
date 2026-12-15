@@ -1,6 +1,26 @@
 import { pageHero, contactSection } from "../components/sections.mjs";
+import { work } from "../content/work.mjs";
 
 export function caseStudyPage(w) {
+  const siblings = work.filter((x) => x.slug !== w.slug).slice(0, 2);
+  const readNext = `
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="label" style="margin-bottom:14px">Read next</div>
+        <h2 class="serif">Other case files.</h2>
+      </div>
+      <p><a href="/work/">All four <span aria-hidden="true">→</span></a></p>
+    </div>
+    <p class="mono" style="line-height:2">
+      ${siblings
+        .map((s) => `<a href="/work/${s.slug}/">${s.title}</a>`)
+        .join("<br />")}
+    </p>
+  </div>
+</section>`;
+
   const meta = `
 <div class="wrap" style="padding-top:26px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
   ${w.tags.map((t) => `<span class="tag">${t}</span>`).join("")}
@@ -27,6 +47,8 @@ ${meta}
     </div>
   </div>
 </section>
+
+${readNext}
 
 ${contactSection({ compact: true })}
 `;

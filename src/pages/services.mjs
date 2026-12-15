@@ -16,18 +16,21 @@ ${pageHero({
         <h3>Audit before launch</h3>
         <p>You have users, payments or a diligence call coming, and no independent review. I map the codebase, test authorization and RLS, and give you a risk register with a rescue-or-rebuild call.</p>
         <div class="price"><b>From $1,500</b> · 3–4 days · <a href="/audit/" style="text-decoration:underline">details</a></div>
+        <p class="mono" style="font-size:13px;margin-top:10px">What tenancy looks like when it is built right: <a href="/work/yellowball/">YellowBall</a></p>
       </div>
       <div class="service" id="harden">
         <div class="num">02 — FIX</div>
         <h3>Harden what is fragile</h3>
         <p>The app works until it doesn’t: silent permission failures, double bookings, webhooks without idempotency. I fix the critical paths and leave tests that prove they stay fixed.</p>
         <div class="price"><b>From $6,000</b> · 2–3 weeks</div>
+        <p class="mono" style="font-size:13px;margin-top:10px">The double-booking problem, solved in the schema: <a href="/work/auction-platform/">Auction platform</a></p>
       </div>
       <div class="service" id="ship">
         <div class="num">03 — BUILD</div>
         <h3>Ship the next version</h3>
         <p>A senior engineer inside your team for a release, a migration, or a fractional cadence — React/Next.js, React Native, Node/TypeScript and Postgres.</p>
         <div class="price"><b>$95–125/h</b> · monthly retainers</div>
+        <p class="mono" style="font-size:13px;margin-top:10px">Two years inside an enterprise product: <a href="/work/security-journey/">Security Journey</a></p>
       </div>
     </div>
   </div>

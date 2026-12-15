@@ -76,7 +76,8 @@ ${heading ? `<div class="section-head">
   </a>`
     )
     .join("")}
-</div>`;
+</div>
+<p class="mono" style="margin-top:20px"><a href="/work/">All four case files <span aria-hidden="true">→</span></a></p>`;
 }
 
 export function workSection(items) {
