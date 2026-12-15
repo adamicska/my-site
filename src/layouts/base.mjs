@@ -106,6 +106,8 @@ export function base({
   <link rel="preload" href="/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/InstrumentSerif-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="/styles/global.css">
+  <!-- Vercel Web Analytics: cookieless, no tracking of individuals. -->
+  <script defer src="/_vercel/insights/script.js"></script>
   ${blocks}
 </head>
 <body class="${esc(bodyClass)}">
